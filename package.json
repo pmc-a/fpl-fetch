@@ -1,6 +1,6 @@
 {
   "name": "fpl-fetch",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Wrapper for the Fantasy Premier League API",
   "keywords": [
     "fpl"
