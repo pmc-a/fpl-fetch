@@ -46,6 +46,11 @@
     "vitest": "^5.1.2",
     "vitest-fetch-mock": "^0.4.5"
   },
+  "overrides": {
+    "eslint-plugin-tsdoc": {
+      "@typescript-eslint/utils": "^8.76.0"
+    }
+  },
   "allowScripts": {
     "esbuild@0.28.2": true,
     "fsevents@2.3.3": true
