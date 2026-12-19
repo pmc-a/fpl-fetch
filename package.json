@@ -15,18 +15,23 @@
     "dist"
   ],
   "type": "module",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "module": "dist/index.mjs",
-  "types": "dist/index.d.ts",
+  "types": "dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "scripts": {
-    "build": "tsup src/index.ts --dts --format esm,cjs",
+    "build": "tsdown src/index.ts --dts --format esm,cjs --target es2016",
     "test": "vitest --silent",
     "test:coverage": "vitest run --coverage",
     "lint": "oxlint . --fix",
@@ -41,8 +46,8 @@
     "husky": "^9.1.7",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "tsup": "^9.0.0",
-    "typescript": "^7.0.2",
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "vitest-fetch-mock": "^0.4.5"
   },
