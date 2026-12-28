@@ -106,6 +106,56 @@ describe("FplFetch", () => {
       expect(mockClient.get).toHaveBeenCalledWith("fixtures/");
       expect(result).toEqual(mockFixtures);
     });
+
+    it("should get all fixtures when given an empty options object", async () => {
+      const mockFixtures = [{ id: 12345 }];
+      mockClient.get.mockResolvedValue(mockFixtures);
+
+      const result = await fplFetch.getFixtures({});
+
+      expect(mockClient.get).toHaveBeenCalledWith("fixtures/");
+      expect(result).toEqual(mockFixtures);
+    });
+
+    it("should get fixtures for a specific gameweek", async () => {
+      const mockFixtures = [{ id: 12345 }];
+      mockClient.get.mockResolvedValue(mockFixtures);
+
+      const result = await fplFetch.getFixtures({ event: 1 });
+
+      expect(mockClient.get).toHaveBeenCalledWith("fixtures/?event=1");
+      expect(result).toEqual(mockFixtures);
+    });
+
+    it("should get unfinished fixtures", async () => {
+      const mockFixtures = [{ id: 12345 }];
+      mockClient.get.mockResolvedValue(mockFixtures);
+
+      const result = await fplFetch.getFixtures({ future: true });
+
+      expect(mockClient.get).toHaveBeenCalledWith("fixtures/?future=1");
+      expect(result).toEqual(mockFixtures);
+    });
+
+    it("should omit future filter when false", async () => {
+      const mockFixtures = [{ id: 12345 }];
+      mockClient.get.mockResolvedValue(mockFixtures);
+
+      const result = await fplFetch.getFixtures({ future: false });
+
+      expect(mockClient.get).toHaveBeenCalledWith("fixtures/");
+      expect(result).toEqual(mockFixtures);
+    });
+
+    it("should combine gameweek and unfinished fixture filters", async () => {
+      const mockFixtures = [{ id: 12345 }];
+      mockClient.get.mockResolvedValue(mockFixtures);
+
+      const result = await fplFetch.getFixtures({ event: 1, future: true });
+
+      expect(mockClient.get).toHaveBeenCalledWith("fixtures/?event=1&future=1");
+      expect(result).toEqual(mockFixtures);
+    });
   });
 
   describe("gameweek data", () => {

@@ -3,6 +3,7 @@ import type {
   BootstrapData,
   EventStatus,
   Fixture,
+  FixturesOptions,
   Gameweek,
   ManagerGameweekPicks,
   ManagerHistory,
@@ -20,6 +21,7 @@ export type {
   Event,
   EventStatus,
   Fixture,
+  FixturesOptions,
   GameConfig,
   Gameweek,
   GameSettings,
@@ -43,7 +45,20 @@ export type {
 const endpoints = {
   bootstrap: "bootstrap-static/",
   eventStatus: "event-status/",
-  fixtures: "fixtures/",
+  fixtures: (options?: FixturesOptions) => {
+    const params = new URLSearchParams();
+
+    if (options?.event !== undefined) {
+      params.set("event", String(options.event));
+    }
+
+    if (options?.future) {
+      params.set("future", "1");
+    }
+
+    const query = params.toString();
+    return query ? `fixtures/?${query}` : "fixtures/";
+  },
   gameweek: (id: number) => `event/${id}/live/`,
   player: (id: number) => `element-summary/${id}/`,
   manager: (id: number) => `entry/${id}/`,
@@ -124,20 +139,24 @@ export default class FplFetch {
   }
 
   /**
-   * Gets all fixtures for the current season.
+   * Gets fixtures for the current season, optionally filtered by gameweek or
+   * limited to unfinished fixtures.
+   * @param options - Optional fixture filter options
    * @returns List of fixtures
    *
    * @example
    * ```ts
    * try {
    *   const data = await fpl.getFixtures();
+   *   const gw1 = await fpl.getFixtures({ event: 1 });
+   *   const upcoming = await fpl.getFixtures({ future: true });
    * } catch (error: unknown) {
    *   console.error(error);
    * }
    * ```
    */
-  async getFixtures(): Promise<Fixture[]> {
-    return this.client.get(endpoints.fixtures);
+  async getFixtures(options?: FixturesOptions): Promise<Fixture[]> {
+    return this.client.get(endpoints.fixtures(options));
   }
 
   /**
