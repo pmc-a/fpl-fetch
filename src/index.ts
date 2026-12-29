@@ -1,6 +1,7 @@
 import { Client } from "./client";
 import type {
   BootstrapData,
+  DreamTeam,
   EventStatus,
   Fixture,
   Gameweek,
@@ -17,6 +18,7 @@ export type {
   // Main API response types
   BootstrapData,
   Chip,
+  DreamTeam,
   Event,
   EventStatus,
   Fixture,
@@ -30,6 +32,7 @@ export type {
   PlayerSummary,
   Transfer,
   // Useful nested types
+  DreamTeamPlayer,
   Element,
   GameweekElement,
   History,
@@ -45,6 +48,8 @@ const endpoints = {
   eventStatus: "event-status/",
   fixtures: "fixtures/",
   gameweek: (id: number) => `event/${id}/live/`,
+  dreamTeam: (gameweekId?: number) =>
+    gameweekId === undefined ? "dream-team/" : `dream-team/${gameweekId}/`,
   player: (id: number) => `element-summary/${id}/`,
   manager: (id: number) => `entry/${id}/`,
   managerTransfers: (id: number) => `entry/${id}/transfers/`,
@@ -156,6 +161,21 @@ export default class FplFetch {
    */
   async getGameweek(id: number): Promise<Gameweek> {
     return this.client.get(endpoints.gameweek(id));
+  }
+
+  /**
+   * Gets the FPL Dream Team for the season or a specific gameweek.
+   * @param gameweekId - Gameweek ID. Omit it for the season so far.
+   * @returns The selected XI and the top-scoring player
+   *
+   * @example
+   * ```ts
+   * const season = await fpl.getDreamTeam();
+   * const gameweek = await fpl.getDreamTeam(12);
+   * ```
+   */
+  async getDreamTeam(gameweekId?: number): Promise<DreamTeam> {
+    return this.client.get(endpoints.dreamTeam(gameweekId));
   }
 
   /**

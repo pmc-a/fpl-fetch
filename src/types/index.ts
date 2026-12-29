@@ -365,6 +365,20 @@ interface Stat {
   points_modification: number;
 }
 
+export interface DreamTeam {
+  top_player: {
+    id: number;
+    points: number;
+  };
+  team: DreamTeamPlayer[];
+}
+
+export interface DreamTeamPlayer {
+  element: number;
+  points: number;
+  position: number;
+}
+
 export interface History {
   element: number;
   fixture: number;

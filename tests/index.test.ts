@@ -1,6 +1,6 @@
 import { type Mock, beforeEach, describe, expect, it, vi } from "vitest";
 
-import FplFetch from "../src";
+import FplFetch, { type DreamTeam } from "../src";
 import { Client } from "../src/client";
 
 interface MockClientInstance {
@@ -127,6 +127,39 @@ describe("FplFetch", () => {
 
       expect(mockClient.get).toHaveBeenCalledWith("event/1/live/");
       expect(result).toEqual(mockGameweekData);
+    });
+  });
+
+  describe("dream team", () => {
+    const dreamTeam: DreamTeam = {
+      top_player: { id: 42, points: 16 },
+      team: [{ element: 42, points: 16, position: 7 }],
+    };
+
+    it("should get the season Dream Team when no gameweek is supplied", async () => {
+      mockClient.get.mockResolvedValue(dreamTeam);
+
+      const result = await fplFetch.getDreamTeam();
+
+      expect(mockClient.get).toHaveBeenCalledWith("dream-team/");
+      expect(result).toEqual(dreamTeam);
+    });
+
+    it("should get the Dream Team for a specific gameweek", async () => {
+      mockClient.get.mockResolvedValue(dreamTeam);
+
+      const result = await fplFetch.getDreamTeam(12);
+
+      expect(mockClient.get).toHaveBeenCalledWith("dream-team/12/");
+      expect(result).toEqual(dreamTeam);
+    });
+
+    it("should propagate client errors for an unavailable gameweek", async () => {
+      const error = new Error("Dream Team unavailable");
+      mockClient.get.mockRejectedValue(error);
+
+      await expect(fplFetch.getDreamTeam(0)).rejects.toBe(error);
+      expect(mockClient.get).toHaveBeenCalledWith("dream-team/0/");
     });
   });
 
