@@ -293,6 +293,13 @@ export interface Fixture {
   pulse_id: number;
 }
 
+export interface FixturesOptions {
+  /** Gameweek ID to filter fixtures by */
+  event?: number;
+  /** When true, return only unfinished fixtures */
+  future?: boolean;
+}
+
 /**
  * Event Status
  */
